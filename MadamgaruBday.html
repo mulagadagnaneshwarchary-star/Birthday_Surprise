@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Surprise for Madam Garu ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500&display=swap');
+
+:root {
+  --pink: #ed9fbd;
+  --darkpink: #bb547e;
+  --purple: #a78acb;
+  --cream: #fffaf5;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 20% 20%, #fff1f6, transparent 40%),
+    linear-gradient(135deg, #f9dce9, #eee0ff, #fff0e7);
+  font-family: 'Poppins', sans-serif;
+  color: #94526f;
+  overflow-x: hidden;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.page {
+  min-height: 100vh;
+  width: 100%;
+  padding: 35px 16px 55px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+}
+
+h1, h2 {
+  font-family: 'Playfair Display', serif;
+}
+
+.script {
+  font-family: 'Dancing Script', cursive;
+}
+
+.subtitle {
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* INTRO */
+
+#intro {
+  width: 100%;
+  max-width: 440px;
+}
+
+#intro h1 {
+  font-size: clamp(29px, 8vw, 40px);
+  color: #a94f77;
+}
+
+.envelope-area {
+  width: min(300px, 85vw);
+  height: 205px;
+  position: relative;
+  margin: 65px auto 15px;
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+.envelope {
+  position: absolute;
+  inset: 0;
+  background: #df85a9;
+  border-radius: 8px;
+  box-shadow: 0 18px 35px #9f648e45;
+}
+
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  background: #d77c9e;
+  border-radius: 8px;
+  z-index: 1;
+}
+
+.letter {
+  position: absolute;
+  left: 5%;
+  top: 8%;
+  width: 90%;
+  height: 85%;
+  background: #fffaf4;
+  border-radius: 6px;
+  padding: 17px 10px;
+  z-index: 2;
+  transition: transform 1.2s cubic-bezier(.2,.8,.2,1);
+  box-shadow: 0 4px 12px #80435b22;
+}
+
+.letter p {
+  font-family: 'Dancing Script', cursive;
+  font-size: 23px;
+  color: #b65c82;
+}
+
+.letter small {
+  font-size: 10px;
+}
+
+.envelope-front {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: #ed9fbd;
+  clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+  border-radius: 6px;
+}
+
+.flap {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: #f5bfd2;
+  clip-path: polygon(0 0, 100% 0, 50% 60%);
+  transform-origin: top center;
+  transition: transform 1s ease;
+  backface-visibility: hidden;
+}
+
+.seal {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #b94776;
+  color: white;
+  display: grid;
+  place-items: center;
+  font-size: 25px;
+  left: 50%;
+  top: 52%;
+  transform: translate(-50%, -50%);
+  z-index: 6;
+  box-shadow: 0 4px 10px #80435b55;
+  transition: opacity .4s;
+}
+
+.envelope.open .flap {
+  transform: rotateX(180deg);
+}
+
+.envelope.open .seal {
+  opacity: 0;
+}
+
+.envelope.open .letter {
+  transform: translateY(-150px);
+  z-index: 7;
+}
+
+.tap {
+  animation: pulse 1.5s infinite;
+  font-size: 14px;
+  margin-top: 25px;
+}
+
+@keyframes pulse {
+  50% { opacity: .45; }
+}
+
+/* BUTTONS */
+
+.btn {
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #c45e88, #a16caa);
+  color: white;
+  padding: 13px 24px;
+  margin-top: 23px;
+  font-size: 14px;
+  box-shadow: 0 7px 18px #b56b9044;
+  transition: transform .2s;
+}
+
+.btn:active {
+  transform: scale(.95);
+}
+
+#continueBtn {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .6s;
+}
+
+#continueBtn.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* BIRTHDAY CARD */
+
+.card {
+  display: none;
+  width: 100%;
+  max-width: 440px;
+  padding: 25px 19px;
+  background: rgba(255,250,247,.96);
+  border: 2px solid #f0c5d8;
+  border-radius: 24px;
+  box-shadow: 0 15px 45px #a86b9135;
+  animation: cardIn 1s ease both;
+}
+
+.card.show {
+  display: block;
+}
+
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(35px) scale(.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.card h2 {
+  color: #bc5b83;
+  font-size: 28px;
+  margin-bottom: 7px;
+}
+
+.card .intro-line {
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+/* POLAROID */
+
+.polaroid {
+  width: min(260px, 90%);
+  margin: 0 auto 23px;
+  background: white;
+  padding: 10px 10px 20px;
+  box-shadow: 0 9px 22px #89536b35;
+  transform: rotate(-2deg);
+  transition: transform .5s;
+}
+
+.polaroid:hover {
+  transform: rotate(0deg) scale(1.02);
+}
+
+.polaroid img {
+  width: 100%;
+  height: 270px;
+  display: block;
+  object-fit: cover;
+  background: #f8e6ed;
+}
+
+.polaroid p {
+  font-family: 'Dancing Script', cursive;
+  font-size: 23px;
+  margin-top: 10px;
+  color: #a45b7a;
+}
+
+/* LETTER MESSAGE */
+
+.message-title {
+  font-family: 'Dancing Script', cursive;
+  font-size: 32px;
+  color: #b4527b;
+  margin: 12px 0;
+}
+
+.handwriting {
+  font-family: 'Dancing Script', cursive;
+  font-size: 23px;
+  line-height: 1.75;
+  color: #79536b;
+  text-align: left;
+  min-height: 210px;
+  white-space: pre-wrap;
+}
+
+.signature {
+  text-align: right;
+  font-family: 'Dancing Script', cursive;
+  font-size: 24px;
+  margin-top: 20px;
+  color: #b4527b;
+}
+
+/* FINAL SCREEN */
+
+#finalScreen {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: radial-gradient(ellipse at bottom, #4e285f, #170f30 80%);
+  color: white;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 25px;
+  overflow: hidden;
+}
+
+#finalScreen.show {
+  display: flex;
+  animation: cardIn 1s ease;
+}
+
+#fireworks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.final-content {
+  z-index: 2;
+  position: relative;
+  text-align: center;
+  max-width: 430px;
+}
+
+.final-content h1 {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(42px, 11vw, 65px);
+  color: #ffd5e7;
+  margin-bottom: 20px;
+  text-shadow: 0 0 20px #fa9cc8;
+}
+
+.final-content p {
+  font-size: 16px;
+  line-height: 1.9;
+  color: #f8e7f1;
+}
+
+.final-content .final-name {
+  margin-top: 30px;
+  font-family: 'Dancing Script', cursive;
+  font-size: 27px;
+  color: #ffcfdf;
+}
+
+/* FLOATING DECORATIONS */
+
+.floating {
+  position: fixed;
+  bottom: -35px;
+  z-index: 10;
+  pointer-events: none;
+  animation: floatUp 6s linear forwards;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-115vh) rotate(350deg);
+    opacity: 0;
+  }
+}
+
+.music-control {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  z-index: 20;
+  border: none;
+  border-radius: 50%;
+  width: 43px;
+  height: 43px;
+  background: #ffffffcc;
+  color: #b4527b;
+  font-size: 19px;
+  box-shadow: 0 4px 12px #00000015;
+}
+
+@media(max-width:380px) {
+  .handwriting { font-size: 21px; }
+  .card { padding: 20px 14px; }
+}
+</style>
+</head>
+
+<body>
+
+<button class="music-control" id="musicBtn"
+        onclick="toggleMusic()" aria-label="Play music">♫</button>
+
+<audio id="music" loop preload="auto">
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- FIRST SCREEN -->
+
+<section class="page" id="intro">
+
+  <h1>Hey, Madam Garu! 🎀</h1>
+
+  <p class="subtitle">
+    A little surprise has been waiting just for you.
+    <br>Something special is inside this letter...
+  </p>
+
+  <div class="envelope-area" id="envelopeArea"
+       onclick="openEnvelope()">
+
+    <div class="envelope" id="envelope">
+
+      <div class="envelope-back"></div>
+
+      <div class="letter">
+        <p>For someone special 💗</p>
+        <small>A little birthday surprise...</small>
+      </div>
+
+      <div class="envelope-front"></div>
+      <div class="flap"></div>
+      <div class="seal">♥</div>
+
+    </div>
+  </div>
+
+  <p class="tap" id="tapText">💌 Tap the envelope to open</p>
+
+  <button class="btn" id="continueBtn"
+          onclick="showCard()">
+    Read Your Letter ✨
+  </button>
+
+</section>
+
+<!-- BIRTHDAY CARD -->
+
+<section class="page hidden" id="cardSection">
+
+  <div class="card" id="birthdayCard">
+
+    <h2>Happy Birthday! 🌷</h2>
+
+    <p class="intro-line">
+      A little wish made especially for you.
+    </p>
+
+    <div class="polaroid">
+      <img src="c:\Users\Login\Downloads\Madam Garu.jpeg"
+           alt="Madam Garu"
+           onerror="this.alt='Please add her-photo.jpg to your folder'">
+      <p>Pretty Madam garu♡</p>
+    </div>
+
+    <h2 class="message-title">Dear Madam Garu ❤️</h2>
+
+    <div class="handwriting" id="typedMessage"></div>
+
+    <div class="signature" id="signature">
+      With warm wishes,<br>
+      Gnaneshwar ❤️
+    </div>
+
+    <button class="btn" id="finalBtn"
+            onclick="showFinal()" style="display:none">
+      One Last Surprise 🎆
+    </button>
+
+  </div>
+
+</section>
+
+<!-- FIREWORKS FINAL SCREEN -->
+
+<section id="finalScreen">
+
+  <canvas id="fireworks"></canvas>
+
+  <div class="final-content">
+
+    <h1>Happy Birthday! 🎂</h1>
+
+    <p>
+      May your life always sparkle with happiness,
+      your dreams come true and your smile never fade.
+
+      <br><br>
+      Stay happy, stay blessed and keep shining,
+      Madam Garu! 💗
+    </p>
+
+    <div class="final-name">
+      With warm wishes,<br>
+      Gnaneshwar ❤️
+    </div>
+
+    <p style="margin-top:25px;font-size:12px">
+      Made with a little extra care ✨
+    </p>
+
+  </div>
+
+</section>
+
+<script>
+
+/* CHANGE YOUR NAME HERE */
+
+const YOUR_NAME = "Gnaneshwar";
+
+/* PERSONAL MESSAGE */
+
+const birthdayMessage = `Wishing you a beautiful birthday filled with happiness, laughter and countless lovely memories.
+
+May every dream you carry come closer to reality. May you always find reasons to smile, strength to achieve your goals and happiness in even the smallest moments.
+
+Some people make ordinary days feel a little more special. I hope today reminds you how wonderful and special you are.
+
+Never stop smiling, never stop dreaming and always keep shining.
+
+You deserve all the beautiful things life has to offer. 🌸`;
+
+/* UPDATE SIGNATURE */
+
+document.getElementById("signature").innerHTML =
+  "With warm wishes,<br>" + YOUR_NAME + " ❤️";
+
+/* MUSIC */
+
+const music = document.getElementById("music");
+const musicBtn = document.getElementById("musicBtn");
+
+function startMusic() {
+  music.play().then(() => {
+    musicBtn.innerHTML = "♫";
+  }).catch(() => {});
+}
+
+function toggleMusic() {
+  if (music.paused) {
+    startMusic();
+  } else {
+    music.pause();
+    musicBtn.innerHTML = "♪";
+  }
+}
+
+/* ENVELOPE OPENING */
+
+let envelopeOpened = false;
+
+function openEnvelope() {
+
+  if (envelopeOpened) return;
+
+  envelopeOpened = true;
+
+  startMusic();
+
+  document.getElementById("envelope")
+    .classList.add("open");
+
+  document.getElementById("tapText")
+    .innerHTML = "💗 A little letter for you...";
+
+  floatingEffects();
+
+  setTimeout(() => {
+    document.getElementById("continueBtn")
+      .classList.add("visible");
+  }, 1250);
+
+}
+
+/* SHOW THE CARD */
+
+function showCard() {
+
+  document.getElementById("intro")
+    .classList.add("hidden");
+
+  const section = document.getElementById("cardSection");
+
+  section.classList.remove("hidden");
+
+  document.getElementById("birthdayCard")
+    .classList.add("show");
+
+  floatingEffects();
+
+  typeMessage();
+
+}
+
+/* HANDWRITING MESSAGE */
+
+let typingStarted = false;
+
+function typeMessage() {
+
+  if (typingStarted) return;
+  typingStarted = true;
+
+  const target = document.getElementById("typedMessage");
+  const text = birthdayMessage;
+
+  let i = 0;
+
+  function write() {
+
+    if (i < text.length) {
+
+      target.textContent += text.charAt(i);
+      i++;
+
+      const delay = text.charAt(i - 1) === "\n" ? 350 : 38;
+
+      setTimeout(write, delay);
+
+    } else {
+
+      document.getElementById("finalBtn")
+        .style.display = "inline-block";
+
+    }
+
+  }
+
+  write();
+
+}
+
+/* FLOATING HEARTS AND ROSE PETALS */
+
+let floatingTimer;
+
+function floatingEffects() {
+
+  if (floatingTimer) return;
+
+  floatingTimer = setInterval(() => {
+
+    const item = document.createElement("div");
+
+    item.className = "floating";
+
+    const symbols = ["💗", "💕", "🌸", "🌹", "✨"];
+    item.textContent =
+      symbols[Math.floor(Math.random() * symbols.length)];
+
+    item.style.left = Math.random() * 100 + "vw";
+    item.style.fontSize = (15 + Math.random() * 17) + "px";
+    item.style.animationDuration = (4 + Math.random() * 4) + "s";
+
+    document.body.appendChild(item);
+
+    setTimeout(() => item.remove(), 8500);
+
+  }, 500);
+
+}
+
+/* FINAL FIREWORKS */
+
+function showFinal() {
+
+  document.getElementById("cardSection")
+    .classList.add("hidden");
+
+  document.getElementById("finalScreen")
+    .classList.add("show");
+
+  startFireworks();
+
+}
+
+function startFireworks() {
+
+  const canvas = document.getElementById("fireworks");
+  const ctx = canvas.getContext("2d");
+
+  let width, height;
+  let particles = [];
+
+  function resize() {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+  }
+
+  resize();
+  window.addEventListener("resize", resize);
+
+  function burst(x, y) {
+
+    const hue = Math.random() * 360;
+    const count = 65;
+
+    for (let i = 0; i < count; i++) {
+
+      const angle = Math.PI * 2 * i / count;
+      const speed = 1 + Math.random() * 4;
+
+      particles.push({
+        x, y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        life: 65 + Math.random() * 35,
+        hue
+      });
+
+    }
+
+  }
+
+  function animate() {
+
+    ctx.fillStyle = "rgba(23, 15, 48, 0.18)";
+    ctx.fillRect(0, 0, width, height);
+
+    if (Math.random() < 0.055) {
+      burst(
+        width * (0.15 + Math.random() * 0.7),
+        height * (0.12 + Math.random() * 0.48)
+      );
+    }
+
+    particles.forEach((p, index) => {
+
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.035;
+      p.vx *= 0.99;
+      p.vy *= 0.99;
+      p.life--;
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+      ctx.fillStyle = `hsla(${p.hue}, 100%, 75%, ${Math.max(0,p.life/100)})`;
+      ctx.fill();
+
+      if (p.life <= 0) {
+        particles.splice(index, 1);
+      }
+
+    });
+
+    requestAnimationFrame(animate);
+
+  }
+
+  animate();
+
+  burst(width * 0.5, height * 0.3);
+
+}
+
+</script>
+
+</body>
+</html>
